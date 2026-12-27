@@ -53,6 +53,16 @@ pipeline {
           }
         }
       }
+      steps {
+        withCredentials([
+          usernamePassword(
+            credentialsId: 'maven-gpg-key',
+            usernameVariable: 'MAVEN_GPG_KEYNAME',
+            passwordVariable: 'MAVEN_GPG_PASSPHRASE')
+        ]) {
+          sh 'mvn -B -P build-system,sign -DskipTests clean deploy'
+        }
+      }
     }
     stage('Publish TS') {
       when {
@@ -65,7 +75,7 @@ pipeline {
         }
       }
       steps {
-        sh 'mvn -B -P build-system,sign -DskipTests clean package'
+        sh 'mvn -B -P build-system -DskipTests clean package'
         withNPM(npmrcConfig: 'bremersee-npmrc') {
           sh '''
             TAG=snapshot
