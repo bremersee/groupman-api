@@ -86,16 +86,10 @@ pipeline {
 
             cd groupman-api-typescript/target/typescript-angular
             npm install
-            if [ "$BRANCH_NAME" != "main" ]; then
-              npm unpublish --force || echo "No previous snapshot deployed"
-            fi
             npm publish --tag \$TAG
 
             cd ../typescript-axios
             npm install
-            if [ "$BRANCH_NAME" != "main" ]; then
-              npm unpublish --force || echo "No previous snapshot deployed"
-            fi
             npm publish --tag \$TAG
             cd ../../..
           '''
