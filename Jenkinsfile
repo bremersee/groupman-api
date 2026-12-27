@@ -7,6 +7,7 @@ pipeline {
     BRANCH_NAME = "${GIT_BRANCH.split("/").size() > 1 ? GIT_BRANCH.split("/")[1] : GIT_BRANCH}"
     TEST = true
     DEPLOY = true
+    PUBLISH_TS = true
     SITE = true
     CLEAN = true
   }
@@ -52,15 +53,19 @@ pipeline {
           }
         }
       }
-      steps {
-        withCredentials([
-          usernamePassword(
-            credentialsId: 'maven-gpg-key',
-            usernameVariable: 'MAVEN_GPG_KEYNAME',
-            passwordVariable: 'MAVEN_GPG_PASSPHRASE')
-        ]) {
-          sh 'mvn -B -P build-system,sign -DskipTests clean deploy'
+    }
+    stage('Publish TS') {
+      when {
+        allOf {
+          environment name: 'PUBLISH_TS', value: 'true'
+          anyOf {
+            branch 'develop'
+            branch 'main'
+          }
         }
+      }
+      steps {
+        sh 'mvn -B -P build-system,sign -DskipTests clean package'
         withNPM(npmrcConfig: 'bremersee-npmrc') {
           sh '''
             TAG=snapshot
@@ -99,7 +104,7 @@ pipeline {
       }
       steps {
         sh '''
-          mvn -B -P build-system,gh-pages-site site site:stage
+          mvn -B -P build-system,gh-pages-site clean site site:stage
           git clone -b gh-pages git@github.com:bremersee/groupman-api.git target/gh-pages
           rm -rf target/*-SNAPSHOT
           cp -rf target/staging/* target/gh-pages
