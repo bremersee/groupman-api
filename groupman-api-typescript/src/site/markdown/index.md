@@ -1,0 +1,1 @@
+# Groupman API Typescript
