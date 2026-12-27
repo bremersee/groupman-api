@@ -4,6 +4,7 @@ pipeline {
   }
   environment {
     CODECOV_TOKEN = credentials('groupman-api-codecov-token')
+    BRANCH_NAME = "${GIT_BRANCH.split("/").size() > 1 ? GIT_BRANCH.split("/")[1] : GIT_BRANCH}"
     TEST = true
     DEPLOY = true
     SITE = true
@@ -59,6 +60,32 @@ pipeline {
             passwordVariable: 'MAVEN_GPG_PASSPHRASE')
         ]) {
           sh 'mvn -B -P build-system,sign -DskipTests clean deploy'
+        }
+        withNPM(npmrcConfig: 'bremersee-npmrc') {
+          sh '''
+            TAG=snapshot
+            if [[ "$BRANCH_NAME" == "main" ]]
+            then
+              TAG=latest
+            fi
+            echo \$TAG
+            pushd groupman-api-typescript/target/typescript-angular
+            npm install
+            if [[ "$BRANCH_NAME" != "main" ]]
+            then
+              npm unpublish --force || echo "No previous snapshot deployed"
+            fi
+            npm publish --tag \$TAG
+            popd
+            pushd groupman-api-typescript/target/typescript-axios
+            npm install
+            if [[ "$BRANCH_NAME" != "main" ]]
+            then
+              npm unpublish --force || echo "No previous snapshot deployed"
+            fi
+            npm publish --tag \$TAG
+            popd
+          '''
         }
       }
     }

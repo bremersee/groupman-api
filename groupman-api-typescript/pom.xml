@@ -55,10 +55,10 @@
               <generateModelDocumentation>true</generateModelDocumentation>
               <gitHost>github.com</gitHost>
               <gitUserId>bremersee</gitUserId>
-              <gitRepoId>groupman-api-typescript-angular</gitRepoId>
+              <gitRepoId>groupman-api</gitRepoId>
               <output>target/typescript-angular</output>
               <configOptions>
-                <npmName>groupman-api-typescript-angular</npmName>
+                <npmName>@bremersee/groupman-api-typescript-angular</npmName>
                 <npmVersion>${project.version}</npmVersion>
                 <npmRepository>https://npm.eixe.bremersee.org</npmRepository>
                 <licenseName>Apache License, Version 2.0</licenseName>
@@ -92,10 +92,10 @@
               <generateModelDocumentation>true</generateModelDocumentation>
               <gitHost>github.com</gitHost>
               <gitUserId>bremersee</gitUserId>
-              <gitRepoId>groupman-api-typescript-axios</gitRepoId>
+              <gitRepoId>groupman-api</gitRepoId>
               <output>target/typescript-axios</output>
               <configOptions>
-                <npmName>groupman-api-typescript-axios</npmName>
+                <npmName>@bremersee/groupman-api-typescript-axios</npmName>
                 <npmVersion>${project.version}</npmVersion>
                 <npmRepository>https://npm.eixe.bremersee.org</npmRepository>
                 <licenseName>Apache License, Version 2.0</licenseName>
@@ -104,6 +104,7 @@
                 <withSeparateModelsAndApi>true</withSeparateModelsAndApi>
                 <withInterfaces>true</withInterfaces>
                 <enumNameSuffix>Groupman</enumNameSuffix>
+                <supportsES6>true</supportsES6>
               </configOptions>
             </configuration>
           </execution>
