@@ -79,11 +79,11 @@ pipeline {
         withNPM(npmrcConfig: 'bremersee-npmrc', path: 'groupman-api-typescript/target/typescript-angular') {
           dir('groupman-api-typescript/target/typescript-angular') {
             sh '''
-            TAG=snapshot
-            if [ "$BRANCH_NAME" = "main" ]; then
-              TAG=latest
-            fi
-            echo \$TAG
+              TAG=snapshot
+              if [ "$BRANCH_NAME" = "main" ]; then
+                TAG=latest
+              fi
+              echo \$TAG
               npm install
               npm publish --tag \$TAG
             '''
@@ -92,11 +92,11 @@ pipeline {
         withNPM(npmrcConfig: 'bremersee-npmrc', path: 'groupman-api-typescript/target/typescript-axios') {
           dir('groupman-api-typescript/target/typescript-axios') {
             sh '''
-            TAG=snapshot
-            if [ "$BRANCH_NAME" = "main" ]; then
-              TAG=latest
-            fi
-            echo \$TAG
+              TAG=snapshot
+              if [ "$BRANCH_NAME" = "main" ]; then
+                TAG=latest
+              fi
+              echo \$TAG
               npm install
               npm publish --tag \$TAG
             '''
