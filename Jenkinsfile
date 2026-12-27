@@ -76,23 +76,21 @@ pipeline {
       }
       steps {
         sh 'mvn -B -P build-system -DskipTests clean package'
-        withNPM(npmrcConfig: 'bremersee-npmrc') {
-          sh '''
-            TAG=snapshot
-            if [ "$BRANCH_NAME" = "main" ]; then
-              TAG=latest
-            fi
-            echo \$TAG
-
-            cd groupman-api-typescript/target/typescript-angular
-            npm install
-            npm publish --tag \$TAG
-
-            cd ../typescript-axios
-            npm install
-            npm publish --tag \$TAG
-            cd ../../..
-          '''
+        withNPM(npmrcConfig: 'bremersee-npmrc', path: 'groupman-api-typescript/target/typescript-angular') {
+          dir('groupman-api-typescript/target/typescript-angular') {
+            sh '''
+              npm install
+              npm publish
+            '''
+          }
+        }
+        withNPM(npmrcConfig: 'bremersee-npmrc', path: 'groupman-api-typescript/target/typescript-axios') {
+          dir('groupman-api-typescript/target/typescript-axios') {
+            sh '''
+              npm install
+              npm publish
+            '''
+          }
         }
       }
     }
