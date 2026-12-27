@@ -76,8 +76,7 @@ pipeline {
             fi
             cd ../typescript-axios
             npm install
-            if [[ "$BRANCH_NAME" != "main" ]]
-            then
+            if [ "$BRANCH_NAME" != "main" ]; then
               npm unpublish --force || echo "No previous snapshot deployed"
             fi
             npm publish --tag \$TAG

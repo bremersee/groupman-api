@@ -70,6 +70,7 @@
                 <serviceFileSuffix>Groupman</serviceFileSuffix>
                 <serviceSuffix>Groupman</serviceSuffix>
                 <withInterfaces>true</withInterfaces>
+                <supportsES6>true</supportsES6>
               </configOptions>
             </configuration>
           </execution>
