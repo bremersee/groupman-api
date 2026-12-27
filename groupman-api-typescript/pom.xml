@@ -70,6 +70,7 @@
                 <serviceFileSuffix>Groupman</serviceFileSuffix>
                 <serviceSuffix>Groupman</serviceSuffix>
                 <withInterfaces>true</withInterfaces>
+                <snapshot>true</snapshot>
                 <supportsES6>true</supportsES6>
               </configOptions>
             </configuration>
@@ -105,6 +106,7 @@
                 <withSeparateModelsAndApi>true</withSeparateModelsAndApi>
                 <withInterfaces>true</withInterfaces>
                 <enumNameSuffix>Groupman</enumNameSuffix>
+                <snapshot>true</snapshot>
                 <supportsES6>true</supportsES6>
               </configOptions>
             </configuration>
