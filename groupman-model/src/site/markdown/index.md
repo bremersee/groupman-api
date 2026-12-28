@@ -1,3 +1,3 @@
-# Groupman API Model
+# Groupman Model
 
 This library contains the Java model.
