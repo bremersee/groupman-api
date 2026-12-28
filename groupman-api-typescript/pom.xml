@@ -60,7 +60,7 @@
               <configOptions>
                 <npmName>@bremersee/groupman-api-client-angular</npmName>
                 <npmVersion>${project.version}</npmVersion>
-                <snapshot>false</snapshot>
+                <snapshot>${is-snapshot}</snapshot>
                 <npmRepository>https://npm.eixe.bremersee.org</npmRepository>
                 <licenseName>Apache License, Version 2.0</licenseName>
                 <apiModulePrefix>Groupman</apiModulePrefix>
@@ -99,7 +99,7 @@
               <configOptions>
                 <npmName>@bremersee/groupman-api-client-axios</npmName>
                 <npmVersion>${project.version}</npmVersion>
-                <snapshot>false</snapshot>
+                <snapshot>${is-snapshot}</snapshot>
                 <npmRepository>https://npm.eixe.bremersee.org</npmRepository>
                 <licenseName>Apache License, Version 2.0</licenseName>
                 <apiPackage>org.bremersee.groupman.api</apiPackage>

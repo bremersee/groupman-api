@@ -30,6 +30,7 @@
     <github.repo>groupman-api</github.repo>
     <!--suppress UnresolvedMavenProperty -->
     <gh-pages-staging-dir>${maven.multiModuleProjectDirectory}/target/staging</gh-pages-staging-dir>
+    <is-snapshot>true</is-snapshot>
   </properties>
 
   <repositories>
@@ -118,5 +119,26 @@
       </dependency>
     </dependencies>
   </dependencyManagement>
+
+  <profiles>
+    <profile>
+      <id>latest</id>
+      <activation>
+        <activeByDefault>false</activeByDefault>
+      </activation>
+      <properties>
+        <is-snapshot>false</is-snapshot>
+      </properties>
+    </profile>
+    <profile>
+      <id>snapshot</id>
+      <activation>
+        <activeByDefault>false</activeByDefault>
+      </activation>
+      <properties>
+        <is-snapshot>true</is-snapshot>
+      </properties>
+    </profile>
+  </profiles>
 
 </project>

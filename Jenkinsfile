@@ -3,7 +3,6 @@ pipeline {
     label 'jdk21 && maven'
   }
   environment {
-    CODECOV_TOKEN = credentials('groupman-api-codecov-token')
     BRANCH_NAME = "${GIT_BRANCH.split("/").size() > 1 ? GIT_BRANCH.split("/")[1] : GIT_BRANCH}"
     TEST = true
     DEPLOY = true
@@ -25,23 +24,19 @@ pipeline {
         sh 'mvn -B --version'
       }
     }
-    stage('Test') {
+    stage('Build') {
       when {
         environment name: 'TEST', value: 'true'
       }
       steps {
-        sh 'mvn -B clean test'
+        sh '''
+          PROFILE=snapshot
+          if [ "$BRANCH_NAME" = "main" ]; then
+            PROFILE=latest
+          fi
+          mvn -B -P build-system,\$PROFILE clean package
+        '''
       }
-      // Currently, there are no tests
-      //post {
-      //  always {
-      //    junit '**/surefire-reports/*.xml'
-      //    recordCoverage(
-      //        tools: [[parser: 'JACOCO', pattern: '**/coverage-reports/*.exec']],
-      //        sourceCodeRetention: 'LAST_BUILD'
-      //    )
-      //  }
-      //}
     }
     stage('Deploy') {
       when {
@@ -60,7 +55,13 @@ pipeline {
             usernameVariable: 'MAVEN_GPG_KEYNAME',
             passwordVariable: 'MAVEN_GPG_PASSPHRASE')
         ]) {
-          sh 'mvn -B -P build-system,sign -DskipTests clean deploy'
+          sh '''
+            PROFILE=snapshot
+            if [ "$BRANCH_NAME" = "main" ]; then
+              PROFILE=latest
+            fi
+            mvn -B -P build-system,sign,\$PROFILE -DskipTests clean deploy
+          '''
         }
       }
     }
@@ -75,7 +76,13 @@ pipeline {
         }
       }
       steps {
-        sh 'mvn -B -P build-system -DskipTests clean package'
+        sh '''
+          PROFILE=snapshot
+          if [ "$BRANCH_NAME" = "main" ]; then
+            PROFILE=latest
+          fi
+          mvn -B -P build-system,\$PROFILE -DskipTests clean package
+        '''
         withNPM(npmrcConfig: 'bremersee-npmrc', path: 'groupman-api-typescript/target/typescript-angular') {
           dir('groupman-api-typescript/target/typescript-angular') {
             sh '''
@@ -116,7 +123,11 @@ pipeline {
       }
       steps {
         sh '''
-          mvn -B -P build-system,gh-pages-site clean site site:stage
+          PROFILE=snapshot
+          if [ "$BRANCH_NAME" = "main" ]; then
+            PROFILE=latest
+          fi
+          mvn -B -P build-system,gh-pages-site,\$PROFILE clean site site:stage
           git clone -b gh-pages git@github.com:bremersee/groupman-api.git target/gh-pages
           rm -rf target/*-SNAPSHOT
           cp -rf target/staging/* target/gh-pages
@@ -126,12 +137,6 @@ pipeline {
           rm -rf target/gh-pages
         '''
       }
-      // Currently, there are no tests
-      //post {
-      //  always {
-      //    sh 'curl -s https://codecov.io/bash | bash -s - -t ${CODECOV_TOKEN}'
-      //  }
-      //}
     }
     stage('Clean') {
       when {
