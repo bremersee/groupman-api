@@ -5,7 +5,7 @@ info:
   license:
     name: Apache 2.0
     url: https://www.apache.org/licenses/LICENSE-2.0.html
-  version: 4.0.0-SNAPSHOT
+  version: 4.0.1-SNAPSHOT
   summary: A group manager.
 servers:
 - url: http://localhost:8080
@@ -70,7 +70,6 @@ paths:
                 $ref: "#/components/schemas/RestApiException"
       security:
       - bearer-jwt: []
-      - basic-auth: []
     delete:
       tags:
       - group-manager
@@ -124,7 +123,6 @@ paths:
                 $ref: "#/components/schemas/RestApiException"
       security:
       - bearer-jwt: []
-      - basic-auth: []
   /api/groups/{groupId}:
     get:
       tags:
@@ -177,7 +175,6 @@ paths:
                 $ref: "#/components/schemas/RestApiException"
       security:
       - bearer-jwt: []
-      - basic-auth: []
     put:
       tags:
       - group-manager
@@ -235,7 +232,6 @@ paths:
                 $ref: "#/components/schemas/RestApiException"
       security:
       - bearer-jwt: []
-      - basic-auth: []
     delete:
       tags:
       - group-manager
@@ -283,7 +279,6 @@ paths:
                 $ref: "#/components/schemas/RestApiException"
       security:
       - bearer-jwt: []
-      - basic-auth: []
   /api/groups:
     get:
       tags:
@@ -346,7 +341,6 @@ paths:
                 $ref: "#/components/schemas/RestApiException"
       security:
       - bearer-jwt: []
-      - basic-auth: []
     post:
       tags:
       - group-manager
@@ -391,7 +385,6 @@ paths:
                 $ref: "#/components/schemas/RestApiException"
       security:
       - bearer-jwt: []
-      - basic-auth: []
   /api/users:
     get:
       tags:
@@ -456,7 +449,6 @@ paths:
                 $ref: "#/components/schemas/RestApiException"
       security:
       - bearer-jwt: []
-      - basic-auth: []
   /api/groups/{groupId}/members:
     get:
       tags:
@@ -525,7 +517,6 @@ paths:
                 $ref: "#/components/schemas/RestApiException"
       security:
       - bearer-jwt: []
-      - basic-auth: []
 components:
   schemas:
     Handler:
@@ -611,20 +602,20 @@ components:
     GroupUpdate:
       type: object
       properties:
-        description:
-          type: string
         name:
+          type: string
+        description:
           type: string
       required:
       - name
     Group:
       type: object
       properties:
+        name:
+          type: string
         description:
           type: string
         id:
-          type: string
-        name:
           type: string
       required:
       - id
@@ -632,22 +623,22 @@ components:
     GroupCreate:
       type: object
       properties:
-        description:
-          type: string
         name:
+          type: string
+        description:
           type: string
       required:
       - name
     User:
       type: object
       properties:
-        firstName:
-          type: string
-        lastName:
-          type: string
         id:
           type: string
         username:
+          type: string
+        firstName:
+          type: string
+        lastName:
           type: string
       required:
       - id
@@ -661,7 +652,3 @@ components:
           tokenUrl: https://openid.bremersee.org/realms/eixe/protocol/openid-connect/token
           scopes:
             openid: ""
-    basic-auth:
-      type: http
-      in: header
-      scheme: basic
